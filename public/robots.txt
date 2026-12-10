@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://sdnkampungbayur.page.gd/sitemap.xml
