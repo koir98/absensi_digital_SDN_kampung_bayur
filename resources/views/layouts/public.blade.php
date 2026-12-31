@@ -103,6 +103,18 @@
         .logo-hd-wrapper:hover .logo-img {
             transform: scale(1.1) rotate(2deg);
         }
+        @keyframes ticker-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            animation: ticker-scroll 38s linear infinite;
+            will-change: transform;
+        }
+        .ticker-track:hover { animation-play-state: paused; }
         /* Pengaman: cegah scroll horizontal di layar kecil tanpa merusak header sticky */
         html, body {
             overflow-x: clip;
@@ -119,10 +131,11 @@
                 <i class="fa-solid fa-bullhorn animate-bounce"></i>
                 <span>INFO</span>
             </div>
-            <div class="overflow-hidden whitespace-nowrap flex-1">
-                <marquee scrollamount="12" class="text-xs sm:text-sm tracking-wide font-extrabold flex items-center">
-                    🔥 SELAMAT DATANG DI WEBSITE RESMI SDN KAMPUNG BAYUR &bull; MEWUJUDKAN SEKOLAH RAMAH ANAK, UNGGUL BERKARAKTER, DAN BERBASIS TEKNOLOGI DIGITAL PINTAR &bull; SISTEM PRESENSI QR CODE AKTIF REAL-TIME 🔥
-                </marquee>
+            <div class="overflow-hidden whitespace-nowrap flex-1 min-w-0">
+                <div class="ticker-track text-xs sm:text-sm tracking-wide font-extrabold text-navy-950">
+                    <span class="pr-16">🔥 SELAMAT DATANG DI WEBSITE RESMI SDN KAMPUNG BAYUR &bull; MEWUJUDKAN SEKOLAH RAMAH ANAK, UNGGUL BERKARAKTER, DAN BERBASIS TEKNOLOGI DIGITAL PINTAR &bull; SISTEM PRESENSI QR CODE AKTIF REAL-TIME 🔥</span>
+                    <span class="pr-16" aria-hidden="true">🔥 SELAMAT DATANG DI WEBSITE RESMI SDN KAMPUNG BAYUR &bull; MEWUJUDKAN SEKOLAH RAMAH ANAK, UNGGUL BERKARAKTER, DAN BERBASIS TEKNOLOGI DIGITAL PINTAR &bull; SISTEM PRESENSI QR CODE AKTIF REAL-TIME 🔥</span>
+                </div>
             </div>
         </div>
     </div>
@@ -146,29 +159,29 @@
 
     <!-- Main Navigation Bar -->
     <header class="sticky top-0 z-50 glass-nav border-b border-white/10 transition-all duration-300">
-        <div class="max-w-[1400px] mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <div class="max-w-[1400px] mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
             <!-- Brand Logo -->
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3.5 shrink-0 group">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
                 <div class="logo-hd-wrapper relative">
-                    <img src="{{ asset('logo.png') }}" alt="Logo SDN Kampung Bayur" class="logo-img w-10 h-10 sm:w-12 sm:h-12 object-contain drop-shadow-md">
+                    <img src="{{ asset('logo.png') }}" alt="Logo SDN Kampung Bayur" class="logo-img w-10 h-10 sm:w-11 sm:h-12 object-contain drop-shadow-md">
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-luxury font-extrabold text-sm sm:text-lg text-white tracking-wide leading-none group-hover:text-amber-400 transition whitespace-nowrap">
+                    <span class="font-luxury font-extrabold text-[13px] sm:text-[15px] 2xl:text-lg text-white tracking-wide leading-none group-hover:text-amber-400 transition whitespace-nowrap">
                         SDN KAMPUNG BAYUR
                     </span>
-                    <span class="text-[8px] sm:text-[9px] text-amber-400 font-bold tracking-[0.18em] uppercase mt-1">
+                    <span class="text-[7px] sm:text-[8px] 2xl:text-[9px] text-amber-400 font-bold tracking-[0.14em] 2xl:tracking-[0.18em] uppercase mt-1 whitespace-nowrap">
                         Kab. Tangerang &bull; Smart School
                     </span>
                 </div>
             </a>
 
             <!-- Desktop Navigation Menu (XL Screen Full, LG Screen Ringkas) -->
-            <nav class="hidden xl:flex items-center gap-0.5 text-[13px] font-semibold text-slate-200">
-                <a href="{{ route('home') }}" class="px-2.5 py-1.5 rounded-xl transition {{ request()->routeIs('home') ? 'text-amber-400 bg-white/10 font-bold' : 'hover:text-white hover:bg-white/5' }}">Beranda</a>
+            <nav class="hidden xl:flex flex-1 min-w-0 items-center justify-center gap-0.5 text-[12px] 2xl:text-[13px] font-semibold text-slate-200 whitespace-nowrap">
+                <a href="{{ route('home') }}" class="px-2 2xl:px-2.5 py-1.5 rounded-xl whitespace-nowrap transition {{ request()->routeIs('home') ? 'text-amber-400 bg-white/10 font-bold' : 'hover:text-white hover:bg-white/5' }}">Beranda</a>
                 
                 <!-- Profil Dropdown -->
                 <div class="relative group">
-                    <button class="px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition group-hover:text-amber-400 {{ request()->routeIs('public.profil*') ? 'text-amber-400 bg-white/10' : 'hover:bg-white/5' }}">
+                    <button class="px-2 2xl:px-2.5 py-1.5 rounded-xl whitespace-nowrap flex items-center gap-1 transition group-hover:text-amber-400 {{ request()->routeIs('public.profil*') ? 'text-amber-400 bg-white/10' : 'hover:bg-white/5' }}">
                         <span>Tentang Kami</span>
                         <i class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform"></i>
                     </button>
@@ -188,19 +201,19 @@
                     </div>
                 </div>
 
-                <a href="{{ route('public.berita') }}" class="px-2.5 py-1.5 rounded-xl transition {{ request()->routeIs('public.berita') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Berita</a>
-                <a href="{{ route('public.pengumuman') }}" class="px-2.5 py-1.5 rounded-xl transition {{ request()->routeIs('public.pengumuman') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Pengumuman</a>
-                <a href="{{ route('public.prestasi') }}" class="px-2.5 py-1.5 rounded-xl transition {{ request()->routeIs('public.prestasi') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Prestasi</a>
-                <a href="{{ route('public.galeri') }}" class="px-2.5 py-1.5 rounded-xl transition {{ request()->routeIs('public.galeri') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Galeri</a>
-                <a href="{{ route('public.kalender') }}" class="px-2.5 py-1.5 rounded-xl transition {{ request()->routeIs('public.kalender') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Kalender</a>
-                <a href="{{ route('public.ppdb') }}" class="px-2.5 py-1.5 rounded-xl text-amber-300 font-bold transition hover:text-amber-200">PPDB</a>
-                <a href="{{ route('public.unduhan') }}" class="px-2.5 py-1.5 rounded-xl transition {{ request()->routeIs('public.unduhan') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Unduhan</a>
-                <a href="{{ route('public.kontak') }}" class="px-2.5 py-1.5 rounded-xl transition {{ request()->routeIs('public.kontak') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Kontak</a>
+                <a href="{{ route('public.berita') }}" class="px-2 2xl:px-2.5 py-1.5 rounded-xl whitespace-nowrap transition {{ request()->routeIs('public.berita') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Berita</a>
+                <a href="{{ route('public.pengumuman') }}" class="px-2 2xl:px-2.5 py-1.5 rounded-xl whitespace-nowrap transition {{ request()->routeIs('public.pengumuman') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Pengumuman</a>
+                <a href="{{ route('public.prestasi') }}" class="px-2 2xl:px-2.5 py-1.5 rounded-xl whitespace-nowrap transition {{ request()->routeIs('public.prestasi') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Prestasi</a>
+                <a href="{{ route('public.galeri') }}" class="px-2 2xl:px-2.5 py-1.5 rounded-xl whitespace-nowrap transition {{ request()->routeIs('public.galeri') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Galeri</a>
+                <a href="{{ route('public.kalender') }}" class="px-2 2xl:px-2.5 py-1.5 rounded-xl whitespace-nowrap transition {{ request()->routeIs('public.kalender') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Kalender</a>
+                <a href="{{ route('public.ppdb') }}" class="px-2 2xl:px-2.5 py-1.5 rounded-xl whitespace-nowrap text-amber-300 font-bold transition hover:text-amber-200">PPDB</a>
+                <a href="{{ route('public.unduhan') }}" class="px-2 2xl:px-2.5 py-1.5 rounded-xl whitespace-nowrap transition {{ request()->routeIs('public.unduhan') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Unduhan</a>
+                <a href="{{ route('public.kontak') }}" class="px-2 2xl:px-2.5 py-1.5 rounded-xl whitespace-nowrap transition {{ request()->routeIs('public.kontak') ? 'text-amber-400 bg-white/10' : 'hover:text-white hover:bg-white/5' }}">Kontak</a>
             </nav>
 
             <!-- Quick Action & Auth Buttons (Selalu Terlihat di Desktop/Tablet) -->
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                <a href="{{ route('public.checkStudent') }}" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/15 transition whitespace-nowrap">
+                <a href="{{ route('public.checkStudent') }}" class="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/15 transition whitespace-nowrap">
                     <i class="fa-solid fa-qrcode text-amber-400"></i>
                     <span>Cek Absen</span>
                 </a>
